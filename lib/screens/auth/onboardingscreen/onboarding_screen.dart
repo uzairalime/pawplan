@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pawplan/core/app_assets/assets.gen.dart';
 import 'package:pawplan/core/theme/theme_manager.dart';
+import 'package:pawplan/screens/common/base_scaffold.dart';
 import 'package:pawplan/utils/form_validations.dart';
 import 'package:pawplan/screens/common/custom_text_button.dart';
 import 'package:pawplan/screens/common/custom_text_field.dart';
@@ -17,56 +17,60 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final OnboardingController controller = Get.find<OnboardingController>();
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F1),
+    return BaseScaffold(
+      backgroundColor: ThemeManager.authScaffoldBackground,
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF2DD), Color(0xFFFFF8F5), Color(0xFFFFF1E8)],
+            colors: [
+              ThemeManager.authBackgroundTop,
+              ThemeManager.authBackgroundMiddle,
+              ThemeManager.authBackgroundBottom,
+            ],
           ),
         ),
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth(24)),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Column(
                     children: [
-                      SizedBox(height: 86.h),
+                      SizedBox(height: responsiveHeight(86)),
                       const _PawLogo(),
-                      SizedBox(height: 26.h),
+                      SizedBox(height: responsiveHeight(26)),
                       Text(
                         'Pawsitive Growth',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
-                              color: const Color(0xFF2C160F),
-                              fontSize: 34.sp,
+                              color: ThemeManager.authTitleColor,
+                              fontSize: responsiveFontSize(34),
                               fontWeight: FontWeight.w800,
                               height: 1.05,
                             ),
                       ),
-                      SizedBox(height: 16.h),
+                      SizedBox(height: responsiveHeight(16)),
                       Text(
                         'Start Your Journey',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: const Color(0xFF5B4033),
-                          fontSize: 16.sp,
+                          color: ThemeManager.authBodyColor,
+                          fontSize: responsiveFontSize(16),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(height: 44.h),
+                      SizedBox(height: responsiveHeight(44)),
                       _EmailCard(controller: controller),
-                      SizedBox(height: 42.h),
+                      SizedBox(height: responsiveHeight(42)),
                       const _TrustedByPill(),
-                      SizedBox(height: 58.h),
+                      SizedBox(height: responsiveHeight(58)),
                       const _BottomMark(),
-                      SizedBox(height: 28.h),
+                      SizedBox(height: responsiveHeight(28)),
                     ],
                   ),
                 ),
@@ -85,14 +89,14 @@ class _PawLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 70.w,
-      height: 70.w,
+      width: responsiveWidth(70),
+      height: responsiveWidth(70),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFB000),
-        borderRadius: BorderRadius.circular(20.r),
-        boxShadow: const [
+        color: ThemeManager.primaryColor,
+        borderRadius: BorderRadius.circular(responsiveRadius(20)),
+        boxShadow: [
           BoxShadow(
-            color: Color(0x22FFB000),
+            color: ThemeManager.primaryColor.withValues(alpha: 0.13),
             blurRadius: 24,
             offset: Offset(0, 12),
           ),
@@ -100,8 +104,8 @@ class _PawLogo extends StatelessWidget {
       ),
       child: Icon(
         Icons.pets_rounded,
-        color: const Color(0xFF57320C),
-        size: 38.sp,
+        color: ThemeManager.authLogoIconColor,
+        size: responsiveFontSize(38),
       ),
     );
   }
@@ -116,13 +120,18 @@ class _EmailCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 24.h),
+      padding: EdgeInsets.fromLTRB(
+        responsiveWidth(20),
+        responsiveHeight(20),
+        responsiveWidth(20),
+        responsiveHeight(24),
+      ),
       decoration: BoxDecoration(
         color: ThemeManager.whiteColor,
-        borderRadius: BorderRadius.circular(24.r),
-        boxShadow: const [
+        borderRadius: BorderRadius.circular(responsiveRadius(24)),
+        boxShadow: [
           BoxShadow(
-            color: Color(0x0FFF9A6A),
+            color: ThemeManager.secondaryColor.withValues(alpha: 0.06),
             blurRadius: 28,
             offset: Offset(0, 14),
           ),
@@ -136,25 +145,26 @@ class _EmailCard extends StatelessWidget {
             Text(
               'EMAIL ADDRESS',
               style: TextStyle(
-                color: const Color(0xFF4C3931),
-                fontSize: 11.sp,
+                color: ThemeManager.authLabelColor,
+                fontSize: responsiveFontSize(11),
                 fontWeight: FontWeight.w800,
               ),
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: responsiveHeight(8)),
             SizedBox(
-              height: 74.h,
+              height: responsiveHeight(74),
               child: CustomTextField(
                 hint: 'hello@pawsitive.com',
                 controller: controller.emailController,
                 textInputType: TextInputType.emailAddress,
                 prefixIcon: Icons.mail_outline_rounded,
-                contentPadding: EdgeInsets.symmetric(vertical: 14.h),
+                contentPadding: EdgeInsets.symmetric(
+                  vertical: responsiveHeight(14),
+                ),
                 validator: emailValidator,
                 onFieldSubmitted: (_) => controller.getStarted(),
               ),
             ),
-            SizedBox(height: 22.h),
             Obx(
               () => CustomTextButton(
                 btnText: 'Continue',
@@ -163,29 +173,32 @@ class _EmailCard extends StatelessWidget {
                 loading: controller.isSubmitting.value,
               ),
             ),
-            SizedBox(height: 26.h),
-            const Divider(color: Color(0xFFFFE6DE), height: 1),
-            SizedBox(height: 26.h),
-            Center(
-              child: RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  style: TextStyle(
-                    color: const Color(0xFF5D4D45),
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: ThemeManager.fontFamily,
-                  ),
-                  children: const [
-                    TextSpan(text: "Don't have an account? "),
-                    TextSpan(
-                      text: 'Join the pack',
-                      style: TextStyle(color: Color(0xFF9A6A00)),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            // SizedBox(height: responsiveHeight(26)),
+            // Divider(
+            //   color: ThemeManager.authDividerColor,
+            //   height: responsiveHeight(1),
+            // ),
+            //   SizedBox(height: responsiveHeight(26)),
+            //   Center(
+            //     child: RichText(
+            //       textAlign: TextAlign.center,
+            //       text: TextSpan(
+            //         style: TextStyle(
+            //           color: ThemeManager.authCaptionColor,
+            //           fontSize: responsiveFontSize(12),
+            //           fontWeight: FontWeight.w700,
+            //           fontFamily: ThemeManager.fontFamily,
+            //         ),
+            //         children: const [
+            //           TextSpan(text: "Don't have an account? "),
+            //           TextSpan(
+            //             text: 'Join the pack',
+            //             style: TextStyle(color: ThemeManager.authAccentTextColor),
+            //           ),
+            //         ],
+            //       ),
+            //     ),
+            //   ),
           ],
         ),
       ),
@@ -200,17 +213,17 @@ class _TrustedByPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 43.h,
-      padding: EdgeInsets.symmetric(horizontal: 22.w),
+      height: responsiveHeight(43),
+      padding: EdgeInsets.symmetric(horizontal: responsiveWidth(22)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFCF8),
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: const Color(0xFFFFE8DD)),
+        color: ThemeManager.authTrustedBackground,
+        borderRadius: BorderRadius.circular(responsiveRadius(24)),
+        border: Border.all(color: ThemeManager.authTrustedBorderColor),
       ),
       child: Row(
         children: [
           SizedBox(
-            width: 68.w,
+            width: responsiveWidth(68),
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -219,25 +232,25 @@ class _TrustedByPill extends StatelessWidget {
                   image: Assets.images.pngIcons.demoAvatar.provider(),
                 ),
                 _Avatar(
-                  left: 22.w,
+                  left: 22,
                   image: Assets.images.pngIcons.teacherAvatar.provider(),
                 ),
                 Positioned(
-                  left: 44.w,
-                  top: 8.h,
+                  left: responsiveWidth(44),
+                  top: responsiveHeight(8),
                   child: Container(
-                    width: 28.w,
-                    height: 28.w,
+                    width: responsiveWidth(28),
+                    height: responsiveWidth(28),
                     alignment: Alignment.center,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF75D58E),
+                      color: ThemeManager.authSuccessColor,
                       shape: BoxShape.circle,
                     ),
                     child: Text(
                       '+2k',
                       style: TextStyle(
-                        color: const Color(0xFF0B5B24),
-                        fontSize: 9.sp,
+                        color: ThemeManager.authSuccessTextColor,
+                        fontSize: responsiveFontSize(9),
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -246,14 +259,14 @@ class _TrustedByPill extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(width: 22.w),
+          SizedBox(width: responsiveWidth(22)),
           Expanded(
             child: Text(
               'Trusted by 2,000+ dog\nowners',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: const Color(0xFF5B4033),
-                fontSize: 12.sp,
+                color: ThemeManager.authBodyColor,
+                fontSize: responsiveFontSize(12),
                 fontWeight: FontWeight.w800,
                 height: 1.15,
               ),
@@ -274,14 +287,17 @@ class _Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      left: left,
-      top: 8.h,
+      left: responsiveWidth(left),
+      top: responsiveHeight(8),
       child: Container(
-        width: 28.w,
-        height: 28.w,
+        width: responsiveWidth(28),
+        height: responsiveWidth(28),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: ThemeManager.whiteColor, width: 2),
+          border: Border.all(
+            color: ThemeManager.whiteColor,
+            width: responsiveWidth(2),
+          ),
           image: DecorationImage(image: image, fit: BoxFit.cover),
         ),
       ),
@@ -299,16 +315,16 @@ class _BottomMark extends StatelessWidget {
       children: [
         Icon(
           Icons.local_florist_outlined,
-          color: const Color(0xFFD7B88B),
-          size: 18.sp,
+          color: ThemeManager.authDecorationColor,
+          size: responsiveFontSize(18),
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: responsiveWidth(8)),
         Container(
-          width: 42.w,
-          height: 4.h,
+          width: responsiveWidth(42),
+          height: responsiveHeight(4),
           decoration: BoxDecoration(
-            color: const Color(0xFFD7B88B),
-            borderRadius: BorderRadius.circular(999.r),
+            color: ThemeManager.authDecorationColor,
+            borderRadius: BorderRadius.circular(responsiveRadius(999)),
           ),
         ),
       ],

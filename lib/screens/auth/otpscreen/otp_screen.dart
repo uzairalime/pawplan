@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pawplan/core/app_assets/assets.gen.dart';
 import 'package:pawplan/core/navigation/routes.dart';
@@ -37,12 +37,12 @@ class OtpScreen extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 32.w),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth(32)),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Column(
                     children: [
-                      SizedBox(height: 18.h),
+                      SizedBox(height: responsiveHeight(18)),
                       CustomAppBar(
                         title: 'Pawsitive Growth',
                         isBackBtn: true,
@@ -51,18 +51,25 @@ class OtpScreen extends StatelessWidget {
                         showBackButtonCircle: false,
                         padding: EdgeInsets.zero,
                       ),
-                      SizedBox(height: 34.h),
+                      SizedBox(height: responsiveHeight(34)),
                       // const StepProgressRow(totalSteps: 4, currentStep: 1),
                       // SizedBox(height: 34.h),
                       const _ProfileImage(),
-                      SizedBox(height: 28.h),
+                      SizedBox(height: responsiveHeight(28)),
                       Obx(
                         () => Container(
                           width: double.infinity,
-                          padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 24.h),
+                          padding: EdgeInsets.fromLTRB(
+                            responsiveWidth(20),
+                            responsiveHeight(20),
+                            responsiveWidth(20),
+                            responsiveHeight(24),
+                          ),
                           decoration: BoxDecoration(
                             color: ThemeManager.whiteColor,
-                            borderRadius: BorderRadius.circular(24.r),
+                            borderRadius: BorderRadius.circular(
+                              responsiveRadius(24),
+                            ),
                             boxShadow: const [
                               BoxShadow(
                                 color: Color(0x0FFF9A6A),
@@ -76,22 +83,24 @@ class OtpScreen extends StatelessWidget {
                               Text(
                                 'Verify Your Email',
                                 textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.headlineMedium
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium
                                     ?.copyWith(
                                       color: ThemeManager.authTitleColor,
-                                      fontSize: 24.sp,
+                                      fontSize: responsiveFontSize(24),
                                       fontWeight: FontWeight.w800,
                                       height: 1.1,
                                     ),
                               ),
-                              SizedBox(height: 10.h),
+                              SizedBox(height: responsiveHeight(10)),
                               RichText(
                                 textAlign: TextAlign.center,
                                 text: TextSpan(
                                   style: TextStyle(
                                     color: ThemeManager.authBodyColor,
                                     fontFamily: ThemeManager.fontFamily,
-                                    fontSize: 12.sp,
+                                    fontSize: responsiveFontSize(12),
                                     fontWeight: FontWeight.w500,
                                     height: 1.25,
                                   ),
@@ -117,30 +126,30 @@ class OtpScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              SizedBox(height: 30.h),
+                              SizedBox(height: responsiveHeight(30)),
                               OtpInput(
                                 controller: controller.otpController,
                                 onCompleted: (_) => controller.verifyOtp(),
                               ),
-                              SizedBox(height: 32.h),
+                              SizedBox(height: responsiveHeight(32)),
                               Text(
                                 "Didn't receive the code?",
                                 style: TextStyle(
                                   color: ThemeManager.authMutedTextColor,
-                                  fontSize: 12.sp,
+                                  fontSize: responsiveFontSize(12),
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
-                              SizedBox(height: 8.h),
+                              SizedBox(height: responsiveHeight(8)),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Icon(
                                     Icons.access_time_filled_rounded,
-                                    size: 14.sp,
+                                    size: responsiveFontSize(14),
                                     color: ThemeManager.authMutedTextColor,
                                   ),
-                                  SizedBox(width: 6.w),
+                                  SizedBox(width: responsiveWidth(6)),
                                   GestureDetector(
                                     onTap: controller.isResending.value
                                         ? null
@@ -151,7 +160,7 @@ class OtpScreen extends StatelessWidget {
                                           : 'Resend Code',
                                       style: TextStyle(
                                         color: ThemeManager.buttonPrimaryColor,
-                                        fontSize: 12.sp,
+                                        fontSize: responsiveFontSize(12),
                                         fontWeight: FontWeight.w800,
                                       ),
                                     ),
@@ -163,7 +172,7 @@ class OtpScreen extends StatelessWidget {
                         ),
                       ),
 
-                      SizedBox(height: 36.h),
+                      SizedBox(height: responsiveHeight(36)),
                       Obx(
                         () => CustomTextButton(
                           btnText: 'Verify',
@@ -172,29 +181,29 @@ class OtpScreen extends StatelessWidget {
                           loading: controller.isVerifying.value,
                         ),
                       ),
-                      SizedBox(height: 22.h),
+                      SizedBox(height: responsiveHeight(22)),
                       GestureDetector(
                         onTap: controller.tryAnotherEmail,
                         child: Text(
                           'Try another email address',
                           style: TextStyle(
                             color: ThemeManager.textPrimaryColor,
-                            fontSize: 12.sp,
+                            fontSize: responsiveFontSize(12),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
-                      SizedBox(height: 46.h),
+                      SizedBox(height: responsiveHeight(46)),
                       Text(
                         'TRAINING MADE SIMPLE',
                         style: TextStyle(
                           color: ThemeManager.authMutedTextColor,
-                          fontSize: 11.sp,
+                          fontSize: responsiveFontSize(11),
                           fontWeight: FontWeight.w500,
                           letterSpacing: 2,
                         ),
                       ),
-                      SizedBox(height: 22.h),
+                      SizedBox(height: responsiveHeight(22)),
                     ],
                   ),
                 ),
@@ -213,9 +222,9 @@ class _ProfileImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 130.w,
-      height: 130.w,
-      padding: EdgeInsets.all(4.w),
+      width: responsiveWidth(130),
+      height: responsiveHeight(130),
+      padding: EdgeInsets.all(responsiveWidth(4)),
       decoration: BoxDecoration(
         color: ThemeManager.whiteColor,
         shape: BoxShape.circle,
@@ -230,7 +239,7 @@ class _ProfileImage extends StatelessWidget {
       child: ClipOval(
         child: Container(
           color: ThemeManager.authTitleColor,
-          padding: EdgeInsets.all(24.w),
+          padding: EdgeInsets.all(responsiveWidth(24)),
           child: Assets.images.pngIcons.buzzyIcon.image(fit: BoxFit.contain),
         ),
       ),

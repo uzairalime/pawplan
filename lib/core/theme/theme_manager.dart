@@ -39,13 +39,22 @@ class ThemeManager {
   static const Color authBackgroundTop = Color(0xFFFFF2DD);
   static const Color authBackgroundMiddle = Color(0xFFFFF8F5);
   static const Color authBackgroundBottom = Color(0xFFFFF1E8);
+  static const Color authScaffoldBackground = Color(0xFFFFF8F1);
   static const Color authTitleColor = Color(0xFF2C160F);
   static const Color authBodyColor = Color(0xFF5B4033);
   static const Color authMutedTextColor = Color(0xFF9B8174);
+  static const Color authLabelColor = Color(0xFF4C3931);
+  static const Color authCaptionColor = Color(0xFF5D4D45);
+  static const Color authAccentTextColor = Color(0xFF9A6A00);
   static const Color authInputFillColor = Color(0xFFFFF0EC);
   static const Color authDividerColor = Color(0xFFFFE6DE);
+  static const Color authTrustedBackground = Color(0xFFFFFCF8);
+  static const Color authTrustedBorderColor = Color(0xFFFFE8DD);
   static const Color authSuccessColor = Color(0xFF61D66E);
+  static const Color authSuccessTextColor = Color(0xFF0B5B24);
   static const Color authProgressMutedColor = Color(0xFFFFDDD5);
+  static const Color authLogoIconColor = Color(0xFF57320C);
+  static const Color authDecorationColor = Color(0xFFD7B88B);
 
   // Status colors
   static const Color warningStrong = Color(0xFF7F6711);
@@ -349,9 +358,9 @@ class ThemeManager {
   static double circularRadius = isTablet() ? 999.0 : 999.r;
 
   // default paddings
-  static double defaultPadding = isTablet() ? 16.0 : 16.w;
-  static double defaultHorizontalPadding = isTablet() ? 40.0 : 20.w;
-  static double defaultVerticalPadding = isTablet() ? 16.0 : 16.h;
+  // static double defaultPadding = isTablet() ? 16.0 : 16.w;
+  // static double defaultHorizontalPadding = isTablet() ? 40.0 : 20.w;
+  // static double defaultVerticalPadding = isTablet() ? 16.0 : 16.h;
 
   // widths
   // static double width2 = isTablet() ? 2.0 : 2.w;
@@ -444,7 +453,7 @@ class ThemeManager {
   // cards
   static double toDoCardheight = isTablet() ? 348.0 : 357.w;
   //
-  
+
   //
 
   static final lightTheme = ThemeData(

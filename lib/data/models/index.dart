@@ -2,15 +2,16 @@
 
 // ignore_for_file: constant_identifier_names
 
+import 'package:pawplan/data/models/data_models/otp_auth_response/otp_auth_response.dart';
 
 class AppHiveType {
   static const int UserTypeId = 1;
-  
 }
 
 class DataFactory {
   static final Map<Type, Function> _factories = {
-    
+    OtpAuthResponse: (data) =>
+        OtpAuthResponse.fromJson(Map<String, dynamic>.from(data as Map)),
   };
 
   static T? parseData<T>(dynamic data) {
